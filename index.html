@@ -209,6 +209,8 @@
       color: var(--muted);
     }
     .tab.active .tab-count { background: #e8f0fe; color: var(--accent); }
+    .tab-file { text-decoration: none; margin-left: auto; }
+    .tab-file:hover { color: var(--accent); }
 
     /* ── Main ── */
     main {
@@ -986,6 +988,7 @@ function renderTabs() {
     const cnt = state.links.filter(function(l){ return l.tag === t.id; }).length;
     html += buildTab(t.id, t.name, cnt, activeTag);
   }
+  html += buildFileTab();
   bar.innerHTML = html;
 
   const label = activeTag === '__all__' ? '全部 ' + state.links.length + ' 个'
@@ -1002,6 +1005,14 @@ function buildTab(id, name, count, active) {
     esc(name) +
     '<span class="tab-count">' + count + '</span>' +
     '</button>';
+}
+
+// 「文件」标签：跳转到独立部署的文件存储站点（方案 A）
+function buildFileTab() {
+  return '<a class="tab tab-file" href="https://files.mplusm.site"' +
+    ' target="_blank" rel="noopener noreferrer" title="文件存储">' +
+    '📁 文件' +
+    '</a>';
 }
 
 function renderCards() {
